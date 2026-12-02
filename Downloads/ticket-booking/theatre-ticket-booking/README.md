@@ -61,16 +61,4 @@ POST /api/v1/theatre-bookings
 }
 ```
 
-## Validation rules
-- Seats booked must be greater than 0 (max 500).
-- Show time must be 24-hour (`19:30`) or 12-hour (`07:30 PM`).
-- Customer name, movie name, show date and unit price are required; unit price > 0.
-- Rules are checked in the browser form and again in the DTO and service.
 
-## Submission checklist (screenshots)
-- [ ] Bookings table with data
-- [ ] New booking form with ticket preview
-- [ ] Each report: show date, movie, customer
-- [ ] Cancel confirmation
-- [ ] MySQL `SELECT * FROM TheatreBookings;`
-- [ ] Postman / browser output of each endpoint
