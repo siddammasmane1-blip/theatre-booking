@@ -79,7 +79,5 @@ POST /api/v1/theatre-bookings
   "fieldErrors": { "seatsBooked": "Seats booked must be greater than 0" }
 }
 ```
-### live demo
-**live Website:**[Theater-Booking-Managment-System]
-(https://theatre-booking-production-a0f628d1.up.railway.app/)
+
 
