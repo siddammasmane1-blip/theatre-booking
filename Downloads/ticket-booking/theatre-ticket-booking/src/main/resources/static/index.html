@@ -53,88 +53,6 @@
 
   <main class="container py-4 pb-5">
 
-  <!-- ===================== Header ===================== -->
-  
-<header class="masthead">
-    <div class="container">
-      <div class="d-flex flex-wrap align-items-end justify-content-between gap-3">
-        <div>
-          <p class="masthead-kicker mb-1">
-            <i class="bi bi-ticket-perforated-fill me-2"></i>Box Office
-          </p>
-          <h1 class="masthead-title">Theatre ticket bookings</h1>
-          <p class="masthead-sub mb-0">
-            Book seats, edit a show, cancel a booking, and check sales by date, movie or customer.
-          </p>
-        </div>
-
-        <button type="button" class="btn btn-brass btn-lg" id="btnNew">
-          <i class="bi bi-plus-lg me-2"></i>New booking
-        </button>
-      </div>
-
-      <div class="row g-3 mt-3 stats" aria-live="polite">
-        <div class="col-12 col-md-4">
-          <div class="stat">
-            <span class="stat-label">Bookings</span>
-            <span class="stat-value" id="statBookings">0</span>
-          </div>
-        </div>
-
-        <div class="col-6 col-md-4">
-          <div class="stat">
-            <span class="stat-label">Seats sold</span>
-            <span class="stat-value" id="statSeats">0</span>
-          </div>
-        </div>
-
-        <div class="col-6 col-md-4">
-          <div class="stat">
-            <span class="stat-label">Revenue</span>
-            <span class="stat-value" id="statRevenue">&#8377;0.00</span>
-          </div>
-        </div>
-      </div>
-    </div>
-</header>
-
-<main class="container py-4 pb-5">
-
-  <!-- Movie and Ticket Price Dropdowns -->
-  <div class="row g-3 mb-4">
-
-    <div class="col-md-6">
-      <label for="movieName" class="form-label">Select Movie</label>
-      <select class="form-select" id="movieName" name="movieName">
-        <option value="">Choose a Movie</option>
-        <option value="Kantara Chapter 1">Kantara Chapter 1</option>
-        <option value="Pushpa 2">Pushpa 2</option>
-        <option value="KGF Chapter 2">KGF Chapter 2</option>
-        <option value="Salaar">Salaar</option>
-        <option value="Leo">Leo</option>
-        <option value="Devara">Devara</option>
-      </select>
-    </div>
-
-    <div class="col-md-6">
-      <label for="ticketPrice" class="form-label">Select Ticket Price</label>
-      <select class="form-select" id="ticketPrice" name="ticketPrice">
-        <option value="">Choose Ticket Price</option>
-        <option value="100">₹100</option>
-        <option value="150">₹150</option>
-        <option value="200">₹200</option>
-        <option value="250">₹250</option>
-        <option value="300">₹300</option>
-      </select>
-    </div>
-
-  </div>
-
-  <!-- Continue with your existing main content here -->
-
-</main>
-
-
     <!-- ===================== Report controls ===================== -->
     <section class="panel mb-3" aria-labelledby="reportHeading">
       <h2 class="panel-title" id="reportHeading">Find bookings</h2>
@@ -208,75 +126,225 @@
   </main>
 
   <!-- ===================== Booking modal (ticket) ===================== -->
-  <div class="modal fade" id="bookingModal" tabindex="-1" aria-labelledby="bookingModalTitle" aria-hidden="true">
+  
+<!-- ===================== Booking Modal ===================== -->
+
+<div class="modal fade" id="bookingModal" tabindex="-1"
+     aria-labelledby="bookingModalTitle" aria-hidden="true">
+
     <div class="modal-dialog modal-dialog-centered modal-xl">
-      <div class="modal-content ticket">
-        <div class="ticket-main">
-          <div class="d-flex justify-content-between align-items-start mb-3">
-            <h2 class="ticket-heading" id="bookingModalTitle">New booking</h2>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-          </div>
 
-          <div class="alert alert-danger d-none" id="formAlert" role="alert"></div>
+        <div class="modal-content ticket">
 
-          <form id="bookingForm" novalidate>
-            <input type="hidden" id="f-bookingId">
-            <div class="row g-3">
-              <div class="col-md-6">
-                <label for="f-customerName" class="form-label">Customer name</label>
-                <input type="text" class="form-control" id="f-customerName" maxlength="100" autocomplete="off" required>
-                <div class="invalid-feedback"></div>
-              </div>
-              <div class="col-md-6">
-                <label for="f-movieName" class="form-label">Movie name</label>
-                <input type="text" class="form-control" id="f-movieName" maxlength="100" autocomplete="off" list="movieList" required>
-                <div class="invalid-feedback"></div>
-              </div>
-              <div class="col-sm-6 col-md-4">
-                <label for="f-showDate" class="form-label">Show date</label>
-                <input type="date" class="form-control" id="f-showDate" required>
-                <div class="invalid-feedback"></div>
-              </div>
-              <div class="col-sm-6 col-md-4">
-                <label for="f-showTime" class="form-label">Show time</label>
-                <input type="time" class="form-control" id="f-showTime" required>
-                <div class="invalid-feedback"></div>
-              </div>
-              <div class="col-sm-6 col-md-4">
-                <label for="f-seatsBooked" class="form-label">Seats booked</label>
-                <input type="number" class="form-control" id="f-seatsBooked" min="1" max="500" step="1" inputmode="numeric" required>
-                <div class="invalid-feedback"></div>
-              </div>
-              <div class="col-sm-6 col-md-4">
-                <label for="f-unitPrice" class="form-label">Ticket price (&#8377; per seat)</label>
-                <input type="number" class="form-control" id="f-unitPrice" min="0.01" step="0.01" inputmode="decimal" required>
-                <div class="invalid-feedback"></div>
-              </div>
+            <!-- Booking Form Section -->
+            <div class="ticket-main">
+
+                <div class="d-flex justify-content-between align-items-start mb-3">
+
+                    <h2 class="ticket-heading" id="bookingModalTitle">
+                        New booking
+                    </h2>
+
+                    <button type="button" class="btn-close"
+                            data-bs-dismiss="modal" aria-label="Close">
+                    </button>
+
+                </div>
+
+                <div class="alert alert-danger d-none"
+                     id="formAlert" role="alert">
+                </div>
+
+                <form id="bookingForm" novalidate>
+
+                    <input type="hidden" id="f-bookingId">
+
+                    <div class="row g-3">
+
+                        <!-- Customer Name -->
+                        <div class="col-md-6">
+
+                            <label for="f-customerName" class="form-label">
+                                Customer name
+                            </label>
+
+                            <input type="text" class="form-control"
+                                   id="f-customerName"
+                                   maxlength="100"
+                                   autocomplete="off"
+                                   required>
+
+                            <div class="invalid-feedback"></div>
+
+                        </div>
+
+                        <!-- Movie Name Dropdown -->
+                        <div class="col-md-6">
+
+                            <label for="f-movieName" class="form-label">
+                                Movie name
+                            </label>
+
+                            <select class="form-select"
+                                    id="f-movieName" required>
+
+                                <option value="">Select Movie</option>
+                                <option value="Kantara Chapter 1">Kantara Chapter 1</option>
+                                <option value="Pushpa 2">Pushpa 2</option>
+                                <option value="KGF Chapter 2">KGF Chapter 2</option>
+                                <option value="Salaar">Salaar</option>
+                                <option value="Leo">Leo</option>
+                                <option value="Devara">Devara</option>
+
+                            </select>
+
+                            <div class="invalid-feedback"></div>
+
+                        </div>
+
+                        <!-- Show Date -->
+                        <div class="col-sm-6 col-md-4">
+
+                            <label for="f-showDate" class="form-label">
+                                Show date
+                            </label>
+
+                            <input type="date" class="form-control"
+                                   id="f-showDate" required>
+
+                            <div class="invalid-feedback"></div>
+
+                        </div>
+
+                        <!-- Show Time -->
+                        <div class="col-sm-6 col-md-4">
+
+                            <label for="f-showTime" class="form-label">
+                                Show time
+                            </label>
+
+                            <input type="time" class="form-control"
+                                   id="f-showTime" required>
+
+                            <div class="invalid-feedback"></div>
+
+                        </div>
+
+                        <!-- Seats Booked -->
+                        <div class="col-sm-6 col-md-4">
+
+                            <label for="f-seatsBooked" class="form-label">
+                                Seats booked
+                            </label>
+
+                            <input type="number" class="form-control"
+                                   id="f-seatsBooked"
+                                   min="1" max="500"
+                                   step="1"
+                                   inputmode="numeric"
+                                   required>
+
+                            <div class="invalid-feedback"></div>
+
+                        </div>
+
+                        <!-- Ticket Price Dropdown -->
+                        <div class="col-sm-6 col-md-4">
+
+                            <label for="f-unitPrice" class="form-label">
+                                Ticket price (₹ per seat)
+                            </label>
+
+                            <select class="form-select"
+                                    id="f-unitPrice" required>
+
+                                <option value="">Select Ticket Price</option>
+                                <option value="100">₹100</option>
+                                <option value="150">₹150</option>
+                                <option value="200">₹200</option>
+                                <option value="250">₹250</option>
+                                <option value="300">₹300</option>
+
+                            </select>
+
+                            <div class="invalid-feedback"></div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="d-flex flex-wrap gap-2 justify-content-end mt-4">
+
+                        <button type="button"
+                                class="btn btn-outline-ink"
+                                data-bs-dismiss="modal">
+                            Close
+                        </button>
+
+                        <button type="submit"
+                                class="btn btn-curtain"
+                                id="btnSave">
+                            Save booking
+                        </button>
+
+                    </div>
+
+                </form>
+
             </div>
 
-            <div class="d-flex flex-wrap gap-2 justify-content-end mt-4">
-              <button type="button" class="btn btn-outline-ink" data-bs-dismiss="modal">Close</button>
-              <button type="submit" class="btn btn-curtain" id="btnSave">Save booking</button>
-            </div>
-          </form>
+            <!-- Live Ticket Preview -->
+            <aside class="ticket-stub" aria-label="Ticket preview">
+
+                <p class="stub-admit mb-2">
+                    Admit <span id="pv-seats">0</span>
+                </p>
+
+                <h3 class="stub-movie" id="pv-movie">
+                    Movie title
+                </h3>
+
+                <p class="stub-line mb-1">
+                    <i class="bi bi-calendar3 me-2"></i>
+                    <span id="pv-date">Pick a date</span>
+                </p>
+
+                <p class="stub-line mb-1">
+                    <i class="bi bi-clock me-2"></i>
+                    <span id="pv-time">Pick a time</span>
+                </p>
+
+                <p class="stub-line mb-0">
+                    <i class="bi bi-person me-2"></i>
+                    <span id="pv-customer">Customer</span>
+                </p>
+
+                <div class="stub-total">
+
+                    <span class="stub-total-label">
+                        Total amount
+                    </span>
+
+                    <span class="stub-total-value" id="pv-total">
+                        &#8377;0.00
+                    </span>
+
+                    <span class="stub-total-calc" id="pv-calc">
+                        Seats x ticket price
+                    </span>
+
+                </div>
+
+            </aside>
+
         </div>
 
-        <!-- Live ticket preview -->
-        <aside class="ticket-stub" aria-label="Ticket preview">
-          <p class="stub-admit mb-2">Admit <span id="pv-seats">0</span></p>
-          <h3 class="stub-movie" id="pv-movie">Movie title</h3>
-          <p class="stub-line mb-1"><i class="bi bi-calendar3 me-2"></i><span id="pv-date">Pick a date</span></p>
-          <p class="stub-line mb-1"><i class="bi bi-clock me-2"></i><span id="pv-time">Pick a time</span></p>
-          <p class="stub-line mb-0"><i class="bi bi-person me-2"></i><span id="pv-customer">Customer</span></p>
-          <div class="stub-total">
-            <span class="stub-total-label">Total amount</span>
-            <span class="stub-total-value" id="pv-total">&#8377;0.00</span>
-            <span class="stub-total-calc" id="pv-calc">Seats x ticket price</span>
-          </div>
-        </aside>
-      </div>
     </div>
-  </div>
+
+</div>
+
+<!-- ===================== End Booking Modal ===================== -->
 
   <!-- ===================== Cancel confirmation modal ===================== -->
   <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalTitle" aria-hidden="true">
@@ -302,3 +370,4 @@
   <script src="js/app.js"></script>
 </body>
 </html>
+
