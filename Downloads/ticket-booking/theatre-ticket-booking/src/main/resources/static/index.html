@@ -15,14 +15,20 @@
 <body>
 
   <!-- ===================== Header ===================== -->
-  <header class="masthead">
+  
+<header class="masthead">
     <div class="container">
       <div class="d-flex flex-wrap align-items-end justify-content-between gap-3">
         <div>
-          <p class="masthead-kicker mb-1"><i class="bi bi-ticket-perforated-fill me-2"></i>Box Office</p>
+          <p class="masthead-kicker mb-1">
+            <i class="bi bi-ticket-perforated-fill me-2"></i>Box Office
+          </p>
           <h1 class="masthead-title">Theatre ticket bookings</h1>
-          <p class="masthead-sub mb-0">Book seats, edit a show, cancel a booking, and check sales by date, movie or customer.</p>
+          <p class="masthead-sub mb-0">
+            Book seats, edit a show, cancel a booking, and check sales by date, movie or customer.
+          </p>
         </div>
+
         <button type="button" class="btn btn-brass btn-lg" id="btnNew">
           <i class="bi bi-plus-lg me-2"></i>New booking
         </button>
@@ -35,12 +41,14 @@
             <span class="stat-value" id="statBookings">0</span>
           </div>
         </div>
+
         <div class="col-6 col-md-4">
           <div class="stat">
             <span class="stat-label">Seats sold</span>
             <span class="stat-value" id="statSeats">0</span>
           </div>
         </div>
+
         <div class="col-6 col-md-4">
           <div class="stat">
             <span class="stat-label">Revenue</span>
@@ -49,9 +57,44 @@
         </div>
       </div>
     </div>
-  </header>
+</header>
 
-  <main class="container py-4 pb-5">
+<main class="container py-4 pb-5">
+
+  <!-- Movie and Ticket Price Dropdowns -->
+  <div class="row g-3 mb-4">
+
+    <div class="col-md-6">
+      <label for="movieName" class="form-label">Select Movie</label>
+      <select class="form-select" id="movieName" name="movieName">
+        <option value="">Choose a Movie</option>
+        <option value="Kantara Chapter 1">Kantara Chapter 1</option>
+        <option value="Pushpa 2">Pushpa 2</option>
+        <option value="KGF Chapter 2">KGF Chapter 2</option>
+        <option value="Salaar">Salaar</option>
+        <option value="Leo">Leo</option>
+        <option value="Devara">Devara</option>
+      </select>
+    </div>
+
+    <div class="col-md-6">
+      <label for="ticketPrice" class="form-label">Select Ticket Price</label>
+      <select class="form-select" id="ticketPrice" name="ticketPrice">
+        <option value="">Choose Ticket Price</option>
+        <option value="100">₹100</option>
+        <option value="150">₹150</option>
+        <option value="200">₹200</option>
+        <option value="250">₹250</option>
+        <option value="300">₹300</option>
+      </select>
+    </div>
+
+  </div>
+
+  <!-- Continue with your existing main content here -->
+
+</main>
+
 
     <!-- ===================== Report controls ===================== -->
     <section class="panel mb-3" aria-labelledby="reportHeading">
