@@ -81,5 +81,5 @@ POST /api/v1/theatre-bookings
 ```
 ### live demo
 **live Website:**[Theater-Booking-Managment-System]
-(https://diligent-amazement-production-c24f9426.up.railway.app/)
+(https://diligent-amazement-production-249a31b0.up.railway.app/)
 
