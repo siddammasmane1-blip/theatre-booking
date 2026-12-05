@@ -15,6 +15,45 @@
 <body>
 
   <!-- ===================== Header ===================== -->
+  <header class="masthead">
+    <div class="container">
+      <div class="d-flex flex-wrap align-items-end justify-content-between gap-3">
+        <div>
+          <p class="masthead-kicker mb-1"><i class="bi bi-ticket-perforated-fill me-2"></i>Box Office</p>
+          <h1 class="masthead-title">Theatre ticket bookings</h1>
+          <p class="masthead-sub mb-0">Book seats, edit a show, cancel a booking, and check sales by date, movie or customer.</p>
+        </div>
+        <button type="button" class="btn btn-brass btn-lg" id="btnNew">
+          <i class="bi bi-plus-lg me-2"></i>New booking
+        </button>
+      </div>
+
+      <div class="row g-3 mt-3 stats" aria-live="polite">
+        <div class="col-12 col-md-4">
+          <div class="stat">
+            <span class="stat-label">Bookings</span>
+            <span class="stat-value" id="statBookings">0</span>
+          </div>
+        </div>
+        <div class="col-6 col-md-4">
+          <div class="stat">
+            <span class="stat-label">Seats sold</span>
+            <span class="stat-value" id="statSeats">0</span>
+          </div>
+        </div>
+        <div class="col-6 col-md-4">
+          <div class="stat">
+            <span class="stat-label">Revenue</span>
+            <span class="stat-value" id="statRevenue">&#8377;0.00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container py-4 pb-5">
+
+  <!-- ===================== Header ===================== -->
   
 <header class="masthead">
     <div class="container">
