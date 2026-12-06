@@ -126,7 +126,6 @@
   </main>
 
   <!-- ===================== Booking modal (ticket) ===================== -->
-  
 <!-- ===================== Booking Modal ===================== -->
 
 <div class="modal fade" id="bookingModal" tabindex="-1"
@@ -172,6 +171,7 @@
                                    id="f-customerName"
                                    maxlength="100"
                                    autocomplete="off"
+                                   oninput="this.value = this.value.replace(/[^A-Za-z ]/g, '')"
                                    required>
 
                             <div class="invalid-feedback"></div>
@@ -346,6 +346,8 @@
 
 <!-- ===================== End Booking Modal ===================== -->
 
+
+
   <!-- ===================== Cancel confirmation modal ===================== -->
   <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
@@ -370,4 +372,3 @@
   <script src="js/app.js"></script>
 </body>
 </html>
-
